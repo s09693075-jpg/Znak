@@ -32,15 +32,21 @@ public final class ZnakItems {
         if (glyph != null) {
             return Component.literal(glyph + " ").withStyle(Style.EMPTY.withFont(FONT));
         }
-        return Component.literal("[" + symbolOf(badge) + "] ")
-                .withStyle(Style.EMPTY.withColor(TextColor.fromRgb(badge.rgb())).withBold(true));
+        MutableComponent result = Component.literal("");
+        for (String part : ZnakStore.symbolParts(symbolOf(badge))) {
+            result.append(Component.literal(part)
+                    .withStyle(Style.EMPTY.withColor(TextColor.fromRgb(badge.rgb())).withBold(true)));
+        }
+        result.append(Component.literal(" "));
+        return result;
     }
 
     public static MutableComponent decorated(Badge badge, Component original) {
         if (original != null) {
             String text = original.getString();
             String glyph = ZnakPack.glyphText(badge);
-            if ((glyph != null && text.startsWith(glyph)) || text.startsWith("[" + symbolOf(badge) + "]")) {
+            if ((glyph != null && text.startsWith(glyph)) || text.startsWith(symbolOf(badge))
+                    || text.startsWith("[" + symbolOf(badge) + "]")) {
                 return original.copy();
             }
         }

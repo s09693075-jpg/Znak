@@ -358,6 +358,28 @@ public final class ZnakStore {
         return base + "avatars/" + badge.avatar.trim();
     }
 
+    public static java.util.List<String> symbolParts(String symbol) {
+        java.util.List<String> parts = new java.util.ArrayList<>();
+        StringBuilder current = new StringBuilder();
+        for (int index = 0; index < symbol.length(); index++) {
+            char ch = symbol.charAt(index);
+            if (Character.isHighSurrogate(ch) && index + 1 < symbol.length()) {
+                current.append(ch).append(symbol.charAt(++index));
+            } else if (Character.isWhitespace(ch)) {
+                if (current.length() > 0) {
+                    parts.add(current.toString());
+                    current.setLength(0);
+                }
+            } else {
+                current.append(ch);
+            }
+        }
+        if (current.length() > 0) {
+            parts.add(current.toString());
+        }
+        return parts;
+    }
+
     public static String cleanSymbol(String symbol) {
         if (symbol == null) {
             return "";
