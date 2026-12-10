@@ -106,6 +106,22 @@ public final class ZnakMenu extends AbstractContainerMenu {
         player.refreshTabListName();
         refresh();
         broadcastChanges();
+        refreshAllDisplayNames();
+    }
+
+    private void refreshAllDisplayNames() {
+        try {
+            net.minecraft.server.MinecraftServer server = player.getServer();
+            if (server == null) {
+                return;
+            }
+            for (ServerPlayer online : server.getPlayerList().getPlayers()) {
+                online.refreshDisplayName();
+                online.refreshTabListName();
+            }
+        } catch (RuntimeException error) {
+            com.mojang.logging.LogUtils.getLogger().warn("Не удалось обновить отображаемые имена", error);
+        }
     }
 
     private void inspect(int slotId) {

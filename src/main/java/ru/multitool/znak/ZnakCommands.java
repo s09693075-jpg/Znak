@@ -149,11 +149,13 @@ public final class ZnakCommands {
                                         return 0;
                                     }
                                     String value = StringArgumentType.getString(context, "color").trim();
-                                    if (!value.matches("#?[0-9a-fA-F]{6}")) {
-                                        error(context.getSource(), "Цвет в формате #RRGGBB, например #FFD54A");
+                                    String hex = ZnakColors.resolve(value);
+                                    if (hex == null) {
+                                        error(context.getSource(), "Не понял цвет: " + value
+                                                + ". Можно словом (красный, жёлтый, голубой…) или #RRGGBB");
                                         return 0;
                                     }
-                                    badge.color = value.startsWith("#") ? value : "#" + value;
+                                    badge.color = hex;
                                     ZnakStore.saveBadges();
                                     success(context.getSource(), "Цвет значка " + badge.id + ": " + badge.color);
                                     return 1;
